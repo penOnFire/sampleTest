@@ -1,0 +1,13 @@
+{
+  "name": "azure-node-inspector",
+  "version": "1.0.0",
+  "description": "Lightweight zero-dependency Node.js telemetry dashboard for Azure App Service live deployment demos.",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}
