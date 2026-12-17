@@ -42,92 +42,200 @@ function renderDashboard(now) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(siteName)} — azure-node-inspector</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A4D4A'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23F9C74F'/%3E%3C/svg%3E">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
-      color-scheme: dark;
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --ink: #f8fafc;
-      --ink-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --live: #34d399;
+      color-scheme: light;
+      --bg: #F4F9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #EEF5F1;
+      --border: #D2E3DA;
+      --brand: #0A4D4A;
+      --brand-hover: #083D3B;
+      --accent: #F9C74F;
+      --ink: #0D2B29;
+      --muted: #3B5E5B;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    ::selection {
+      background: #DCEFE3;
+      color: var(--ink);
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: clamp(20px, 5vw, 48px) clamp(16px, 4vw, 24px);
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--font-sans);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    .card {
-      width: 100%;
-      max-width: 680px;
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    .topbar {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 24px 48px -24px rgba(2, 6, 23, 0.75);
+      border-bottom: 1px solid var(--border);
     }
 
-    .card-header {
-      padding: clamp(22px, 4vw, 32px);
+    .topbar::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(to right, var(--brand) 0 78%, var(--accent) 78% 100%);
     }
 
-    .badge {
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--ink-secondary);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      line-height: 1.3;
+      gap: 9px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--brand);
+      letter-spacing: -0.01em;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--live);
-      flex: none;
+    .runtime {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+    }
+
+    .identity {
+      min-width: 0;
+      flex: 1 1 320px;
     }
 
     h1 {
-      margin: 18px 0 0;
-      font-size: clamp(1.625rem, 3.6vw, 2.0625rem);
-      font-weight: 650;
-      letter-spacing: -0.025em;
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       line-height: 1.2;
       color: var(--ink);
+      text-wrap: balance;
       overflow-wrap: anywhere;
     }
 
+    .source-note {
+      margin: 6px 0 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .source-note code {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--surface-subtle);
+      color: var(--brand);
+    }
+
+    .refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      min-height: 38px;
+      border-radius: 4px;
+      border: 1px solid var(--brand);
+      background: var(--surface);
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1;
+      flex: none;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .refresh:hover {
+      background: var(--brand);
+      color: var(--surface);
+    }
+
+    .refresh:active {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--surface);
+    }
+
+    .refresh:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
     .banner {
-      margin: 20px 0 0;
-      padding: 14px 16px 14px 18px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      box-shadow: inset 3px 0 0 var(--accent);
-      color: #e0f2fe;
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.5;
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: 4px;
+      background: var(--brand);
+      color: var(--surface);
+    }
+
+    .banner ::selection {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .banner-msg {
+      margin: 0;
+      max-width: 65ch;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.45;
       overflow-wrap: anywhere;
+    }
+
+    .banner-src {
+      margin: 8px 0 0;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .telemetry {
+      margin-top: 36px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .grid {
@@ -136,13 +244,14 @@ function renderDashboard(now) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1px;
       background: var(--border);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
     }
 
     .metric {
       background: var(--surface);
-      padding: 20px clamp(22px, 4vw, 32px);
+      padding: 20px 24px;
       min-width: 0;
     }
 
@@ -150,61 +259,61 @@ function renderDashboard(now) {
       font-size: 0.8125rem;
       font-weight: 500;
       color: var(--muted);
-      margin-bottom: 6px;
     }
 
-    dd {
-      margin: 0;
-      font-size: 1.0625rem;
+    dd.val {
+      margin: 6px 0 0;
+      font-size: 1.125rem;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.4;
+      line-height: 1.35;
       font-variant-numeric: tabular-nums;
       overflow-wrap: anywhere;
     }
 
-    .card-footer {
-      padding: 16px clamp(22px, 4vw, 32px);
+    dd.val.mono {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    dd.expr {
+      margin: 8px 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    dd.expr code {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--surface-subtle);
+      color: var(--brand);
+    }
+
+    .foot {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 16px;
       flex-wrap: wrap;
-    }
-
-    .app-id {
       font-size: 0.8125rem;
       color: var(--muted);
     }
 
-    .refresh {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-secondary);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    .foot code {
+      color: var(--brand);
     }
 
-    .refresh:hover {
-      background: #273549;
-      border-color: #475569;
-      color: var(--ink);
-    }
-
-    .refresh:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 16px; }
+      .shell { padding: 28px 16px 40px; }
+      h1 { font-size: 1.625rem; }
+      .banner { padding: 16px 18px; }
       .grid { grid-template-columns: 1fr; }
+      .metric { padding: 16px 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -213,37 +322,25 @@ function renderDashboard(now) {
   </style>
 </head>
 <body>
-  <main class="card">
-    <header class="card-header">
-      <div class="badge">
-        <span class="dot" aria-hidden="true"></span>
-        <span>${escapeHtml(badge)}</span>
-      </div>
-      <h1>${escapeHtml(siteName)}</h1>
-      <p class="banner" role="status">${escapeHtml(banner)}</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect width="16" height="16" rx="2" fill="#0A4D4A"/>
+          <path d="M8 2.5L9.6 6.4L13.5 8L9.6 9.6L8 13.5L6.4 9.6L2.5 8L6.4 6.4L8 2.5Z" fill="#F9C74F"/>
+        </svg>
+        azure-node-inspector
+      </span>
+      <span class="runtime">${escapeHtml(badge)}</span>
+    </div>
+  </header>
 
-    <dl class="grid" aria-label="Server telemetry">
-      <div class="metric">
-        <dt>Azure Region</dt>
-        <dd>${escapeHtml(region)}</dd>
+  <main class="shell">
+    <div class="page-head">
+      <div class="identity">
+        <h1>${escapeHtml(siteName)}</h1>
+        <p class="source-note">Resolved from <code>process.env.WEBSITE_SITE_NAME</code></p>
       </div>
-      <div class="metric">
-        <dt>Server Uptime</dt>
-        <dd>${escapeHtml(uptime)}</dd>
-      </div>
-      <div class="metric">
-        <dt>Platform &amp; Architecture</dt>
-        <dd>${escapeHtml(platform)}</dd>
-      </div>
-      <div class="metric">
-        <dt>Live Server Time (UTC)</dt>
-        <dd>${escapeHtml(utcTime)}</dd>
-      </div>
-    </dl>
-
-    <footer class="card-footer">
-      <span class="app-id">azure-node-inspector</span>
       <a class="refresh" href="/">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/>
@@ -251,6 +348,42 @@ function renderDashboard(now) {
         </svg>
         Refresh Telemetry
       </a>
+    </div>
+
+    <section class="banner" aria-label="Welcome banner">
+      <p class="banner-msg" role="status">${escapeHtml(banner)}</p>
+      <p class="banner-src"><code>process.env.WELCOME_BANNER</code></p>
+    </section>
+
+    <section class="telemetry" aria-labelledby="telemetry-heading">
+      <h2 id="telemetry-heading">Container Telemetry</h2>
+      <dl class="grid">
+        <div class="metric">
+          <dt>Azure Region</dt>
+          <dd class="val">${escapeHtml(region)}</dd>
+          <dd class="expr"><code>process.env.REGION_NAME</code></dd>
+        </div>
+        <div class="metric">
+          <dt>Server Uptime</dt>
+          <dd class="val mono">${escapeHtml(uptime)}</dd>
+          <dd class="expr"><code>process.uptime()</code></dd>
+        </div>
+        <div class="metric">
+          <dt>Platform &amp; Architecture</dt>
+          <dd class="val mono">${escapeHtml(platform)}</dd>
+          <dd class="expr"><code>os.platform() / os.arch()</code></dd>
+        </div>
+        <div class="metric">
+          <dt>Live Server Time (UTC)</dt>
+          <dd class="val mono">${escapeHtml(utcTime)}</dd>
+          <dd class="expr"><code>new Date().toUTCString()</code></dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="foot">
+      <span>Server-rendered on each request using Node.js <code>http</code> and <code>os</code></span>
+      <code>GET /</code>
     </footer>
   </main>
 </body>
