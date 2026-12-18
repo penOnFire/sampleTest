@@ -371,7 +371,7 @@ function renderDashboard(now) {
         <div class="metric">
           <dt>Platform &amp; Architecture</dt>
           <dd class="val mono">${escapeHtml(platform)}</dd>
-          <dd class="expr"><code>os.platform() / os.arch()</code></dd>
+          <dd class="expr"><code>os.platform() </code></dd>
         </div>
         <div class="metric">
           <dt>Live Server Time (UTC)</dt>
